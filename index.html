@@ -37,7 +37,7 @@ animation:crtRoll 7s linear infinite}
 @keyframes crtRoll{from{top:-70px}to{top:360px}}
 @keyframes crtFlicker{from{opacity:.92}to{opacity:1}}
 </style></head><body>
-<div class="title" id="titleBar">【<span id="siteTitle"></span>】 BBS文字上色 (by luciffar) v45 <span id="clock" style="float:right"></span><br>
+<div class="title" id="titleBar">【<span id="siteTitle"></span>】 BBS文字上色 (by luciffar) v48 <span id="clock" style="float:right"></span><br>
 <button id="ledModeBtn">[標題列LED模式：單色呼吸]</button><button id="ledStopBtn">[標題列LED停止]</button><button id="ledSpeedBtn">[標題列LED速度：慢]</button><button id="themeBtn">[主題隨機變色]</button></div>
 <div class="grid">
 <div>
@@ -271,7 +271,7 @@ fitInput();
 
 </script><div id="petBox" style="border:2px solid #0f0;margin-top:12px;background:#000;position:relative;overflow:hidden;font-family:monospace;color:#0f0">
 <div id="cmdBox" style="padding:6px;background:#050607;border-bottom:2px solid #0f0"><span style="color:#1dff5a">【<span id="petTitle"></span>】寵物陪伴：不能入口寬、出口窄，我們預設範圍直接開最大；寵物最重要的是陪伴。第一彈貓狗，之後更新更多寵物陪伴，之後追加台詞包，敬請期待！</span><br><span style="color:#00e5ff">提示：某些動作可以自由組合，例如：彈跳球＋旋轉、飛行＋彩虹殘影＋分身；移動類「飛行／彈跳球／追滑鼠」三選一。</span><br>
-<button data-a="cat">[換貓]</button><button data-a="dog">[換狗]</button><button data-a="loop">[順序播]</button><button data-a="ping">[來回播]</button><button data-a="pause">[暫停/繼續]</button><br>
+<button data-a="cat">[換貓]</button><button data-a="dog">[換狗]</button><button data-a="bgcat">[🌃九份夜景]</button><button data-a="bgdog">[🌳大安森林]</button><button data-a="loop">[順序播]</button><button data-a="ping">[來回播]</button><button data-a="pause">[暫停/繼續]</button><br>
 速度 <input type="range" id="spd" min="60" max="600" value="220"><span id="spdV">220</span>毫秒 活動範圍 <input type="range" id="rng" min="0" max="0" value="0"><span id="rngV">600</span>px<br>
 <button data-a="jump">[跳躍]</button><button data-a="fly">[飛行]</button><button data-a="bounce">[彈跳球]</button><button data-a="spin">[旋轉]</button><button data-a="tele">[瞬移]</button>
 <button data-a="big">[變大]</button><button data-a="small">[變小]</button><button data-a="clone">[分身]</button><button data-a="rainbow">[彩虹殘影]</button><button data-a="upside">[倒立走]</button>
@@ -279,6 +279,9 @@ fitInput();
 </div>
 <div id="stage" style="position:relative;overflow:hidden;height:360px;background:#000">
 <div id="bg0" style="position:absolute;inset:0;background-repeat:repeat-x;background-size:720px 360px"></div>
+<!-- v47 獨立月亮：遠景圖已修掉月亮，月亮改獨立元素固定位置，避免鏡像接圖複製兩顆 -->
+<!-- v48 月亮改用原圖切下的 moon.png，程式畫的平面圓太假 -->
+<img id="moon" src="moon.png" alt="" style="position:absolute;left:62%;top:10px;width:52px;height:52px;filter:drop-shadow(0 0 14px rgba(245,238,200,.55));pointer-events:none">
 <div id="bg1" style="position:absolute;inset:0;background-repeat:repeat-x;background-size:720px 360px"></div>
 <div id="bg2" style="position:absolute;inset:0;background-repeat:repeat-x;background-size:720px 360px"></div>
 <div id="crt" style="display:none"><div id="crtBar"></div></div><div id="bubble" style="position:absolute;z-index:6;background:#fff;color:#000;padding:4px 8px;display:none"></div>
@@ -303,6 +306,9 @@ var bgEls=[document.getElementById('bg0'),document.getElementById('bg1'),documen
 // v37 修：帶子加寬到六格，捲到底右邊不露空
 // v38 修：狗中景刻樹冠更奇怪，已還原原圖
 // v39 修：狗中景整層上推，樹冠直接頂到框外最自然
+// v46 背景可選：bgScene 與 species 拆開，換寵物不換背景，背景按鈕獨立切換
+// 怎麼測：貓按大安森林背景換大安寵物還是貓，狗按九份夜景同理，樹冠上推跟著背景走
+var bgScene='cat';
 var bgFiles={cat:['cat-bg-far.png','cat-bg-mid.png','cat-bg-near.png'],dog:['dog-bg-far.png','dog-bg-mid.png','dog-bg-near.png']};
 var bgStrips=bgEls.map(function(el){
  var strip=document.createElement('div');
@@ -321,12 +327,14 @@ var crtEl=document.getElementById('crt'),crtBtn=document.getElementById('crtBtn'
 crtBtn.onclick=function(){var on=crtEl.style.display!='none';crtEl.style.display=on?'none':'block';
  crtBtn.style.background=on?'':'#0a0';crtBtn.style.color=on?'':'#000';};
 function setBg(){
- bgFiles[species].forEach(function(file,i){
+ // v47 月亮只在九份夜景出現，切大安自動隱藏
+ document.getElementById('moon').style.display=(bgScene=='cat')?'block':'none';
+ bgFiles[bgScene].forEach(function(file,i){
   for(var j=0;j<6;j++){
    var cell=bgStrips[i].children[j];
    cell.style.backgroundImage='url('+file+')';
    // v39 狗中景樹冠上緣平切：整層上推 106px 頂出框外，底部池塘被前景蓋住不影響
-   cell.style.backgroundPosition=(species=='dog'&&i==1)?'0 -106px':'0 0';
+   cell.style.backgroundPosition=(bgScene=='dog'&&i==1)?'0 -106px':'0 0';
   }
  });
 }
@@ -342,8 +350,9 @@ target={x:e.clientX-r.left-70,y:box.clientHeight-(e.clientY-r.top)-70};state='go
 if(on.catnip)for(var i=0;i<24;i++){var p=document.createElement('div');p.textContent='🌿';
 p.style.cssText='position:absolute;z-index:4;font-size:18px;left:'+(e.clientX-r.left+(Math.random()*120-60))+'px;top:'+(e.clientY-r.top-40-Math.random()*60)+'px;transition:all 1.2s;pointer-events:none';
 box.appendChild(p);(function(p){requestAnimationFrame(function(){p.style.transform='translateY(70px) rotate(160deg)';p.style.opacity=0;});setTimeout(function(){p.remove();},1300);})(p);}};
-document.querySelectorAll('#petBox button:not(#crtBtn)').forEach(function(b){b.onclick=function(){var a=b.dataset.a;if(a!='wand'&&a!='catnip'){state='';target=null;}
-if(a=='cat'||a=='dog'){species=a;pet.style.backgroundImage='url('+a+'-8frame.png)';clones.forEach(function(c){c.style.backgroundImage=pet.style.backgroundImage;});setBg();}
+document.querySelectorAll('#petBox button:not(#crtBtn)').forEach(function(b){b.onclick=function(){var a=b.dataset.a;if(a!='wand'&&a!='catnip'&&a!='bgcat'&&a!='bgdog'){state='';target=null;}
+if(a=='cat'||a=='dog'){species=a;pet.style.backgroundImage='url('+a+'-8frame.png)';clones.forEach(function(c){c.style.backgroundImage=pet.style.backgroundImage;});}
+else if(a=='bgcat'||a=='bgdog'){bgScene=(a=='bgcat'?'cat':'dog');setBg();}
 else if(seqs[a])mode=a;else if(a=='pause')playing=!playing;
 else if(a=='talk')say();else if(a=='scare'){on={};clones.forEach(function(c){c.remove();});clones=[];scale=1;rot=0;document.querySelectorAll('#petBox button:not(#crtBtn)').forEach(function(x){x.style.background='';});vy=9;vx=(Math.random()>.5?6:-6);say();}else if(a=='reset'){on={};clones.forEach(function(c){c.remove();});clones=[];scale=1;rot=0;document.querySelectorAll('#petBox button:not(#crtBtn)').forEach(function(x){x.style.background='';});x=0;y=0;vx=1.4;vy=0;}else if(a=='jump')vy=9;else if(a=='tele'){x=Math.random()*Math.max(0,box.clientWidth-140*scale);y=Math.random()*Math.max(0,360-140*scale);}
 else if(a=='big')scale=Math.min(2,scale+.25);else if(a=='small')scale=Math.max(.4,scale-.25);
