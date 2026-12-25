@@ -17,7 +17,7 @@ a{color:#0ff}
 button{background:#000;color:#c0c0c0;border:0;font-family:monospace;font-size:16px;padding:4px 6px;cursor:pointer}
 button:hover:not(:disabled){background:#c0c0c0;color:#000}
 button:disabled{color:#555;cursor:default}
-textarea{width:100%;min-height:70px;overflow:hidden;resize:none;background:#000;color:#fff;border:2px solid var(--theme,#ffff00);font-family:monospace;font-size:16px;padding:8px}
+textarea{width:100%;min-height:70px;overflow:hidden;resize:none;background:#000;color:#c0c0c0;border:2px solid var(--theme,#ffff00);font-family:monospace;font-size:16px;padding:8px}
 #preview{background:#000;min-height:70px;white-space:pre-wrap;word-break:break-all;line-height:1.5;padding:8px;border:2px solid var(--theme,#ffff00)}
 .status{background:#000080;color:#fff;padding:3px 8px;white-space:pre-wrap}
 @keyframes blink{50%{opacity:0}}
@@ -38,19 +38,24 @@ animation:crtRoll 7s linear infinite}
 @keyframes crtRoll{from{top:-70px}to{top:360px}}
 @keyframes crtFlicker{from{opacity:.92}to{opacity:1}}
 </style></head><body>
-<div class="title" id="titleBar">【<span id="siteTitle"></span>】 BBS文字上色 (by luciffar) v50 +【寵物無限城】 <span id="clock" style="float:right"></span><br>
+<div class="title" id="titleBar">【<span id="siteTitle"></span>】 BBS文字上色 (by luciffar) v60 +【寵物無限城】 <span id="clock" style="float:right"></span><br>
 <button id="ledModeBtn">[標題列LED模式：單色呼吸]</button><button id="ledStopBtn">[標題列LED停止]</button><button id="ledSpeedBtn">[標題列LED速度：慢]</button><button id="themeBtn">[主題隨機變色]</button></div>
 <div class="grid">
 <div>
 <div class="box"><h3>文字色</h3><div id="fg"></div></div>
 <div class="box"><h3>背景色</h3><div id="bg"></div></div>
+<div class="box"><h3>雙色字</h3>
+預覽：<span id="halfPreview" style="font-size:48px;line-height:1;vertical-align:middle">▄▄▄▄</span><button id="halfInsertBtn">[選字變雙色字]</button><span style="color:#ff0000;font-weight:bold">←酷炫雙色字按這裡（記得先選好左右顏色）</span><br>
+<span id="halfALabel">上色：</span><span id="halfA"></span><br>
+<span id="halfBLabel">下色：</span><span id="halfB"></span>
+</div>
 <div class="box"><h3>功能</h3>
 <button id="normalBtn">[普通]</button><button id="highBtn">[高亮]</button><button id="blinkBtn">[閃爍]</button><button id="reverseBtn">[反相]</button><button id="resetBtn">[還原]</button>
 <button id="clearCodeBtn">[清除全部色碼]</button><button id="clearAllBtn">[清除全部文字+色碼]</button><br>
 <button id="undoBtn">[退回上一步 Ctrl+Z]</button><button id="redoBtn">[重做下一步 Ctrl+Y]</button>
 <button id="copyBtn">[一鍵複製]</button><button id="codeToggleBtn">[顯示色碼：關]</button><span id="msg"></span>
 </div>
-<div class="box"><h3>編輯區</h3><div id="rich" contenteditable="true" spellcheck="false" style="min-height:70px;white-space:pre-wrap;word-break:break-all;line-height:1.5;background:#000;color:#fff;border:2px solid var(--theme,#ffff00);font-family:monospace;font-size:16px;padding:8px;outline:none"></div><textarea id="input" style="display:none" placeholder="在這裡打字或貼上文章，選1個字也能上色"></textarea></div>
+<div class="box"><h3>編輯區</h3><div id="rich" contenteditable="true" spellcheck="false" style="min-height:70px;white-space:pre-wrap;word-break:break-all;line-height:1.5;background:#000;color:#c0c0c0;border:2px solid var(--theme,#ffff00);font-family:monospace;font-size:16px;padding:8px;outline:none"></div><textarea id="input" style="display:none" placeholder="在這裡打字或貼上文章，選1個字也能上色"></textarea></div>
 <div class="box"><h3>實機預覽</h3><div id="preview"></div><div class="status"> 瀏覽 第 1/1 頁 (100%)  目前顯示: 第 01~24 行  --More--</div></div>
 </div>
 <div>
@@ -71,7 +76,8 @@ animation:crtRoll 7s linear infinite}
 11. 完成按 [一鍵複製]，去 PTT 編輯器貼上(CTRL+V)
 12. 貼上直接變色，看不到色碼是正常的
 13. [複製詩] 只複製練習詩純文字，不帶色碼
-14. [顯示色碼：關] 預設隱藏色碼直接選字上色，按開可看/改色碼原文</div></div>
+14. [顯示色碼：關] 預設隱藏色碼直接選字上色，按開可看/改色碼原文
+15. 雙色字教學：先選左色、右色，看大預覽對了，在編輯區選字，按 [選字變雙色字]，字保留、左半右半不同色，選幾個變幾個。完成照常按 [一鍵複製] 貼去PTT。</div></div>
 </div>
 </div>
 <script>
@@ -115,11 +121,13 @@ function updateBright(){
  document.getElementById('normalBtn').style.color=brightMode===0?'#000':'';
  document.getElementById('highBtn').style.background=brightMode===1?'#c0c0c0':'';
  document.getElementById('highBtn').style.color=brightMode===1?'#000':'';
+ if(window.__halfReady)updateHalf();
 }
 // 為什麼這樣改：選著已上色段按普通/高亮要馬上改亮度，1;37變0;37，不用再按一次顏色
 // 怎麼測：選 *[1;37m字*[m 按普通變 *[0;37m字*[m，按高亮變回1;37
 function setBright(mode){
  brightMode=mode;updateBright();
+
  if(!showCodes){richTransform(function(codes){codes=codes.filter(function(x){return x!==0&&x!==1;});codes.unshift(mode);return codes;});return;}
  var s=input.selectionStart,e=input.selectionEnd,sel=input.value.slice(s,e);
  var m=sel.match(/^\*\[([0-9;]*)m([\s\S]*)\*\[m$/);
@@ -135,6 +143,50 @@ function setBright(mode){
 document.getElementById('normalBtn').onclick=function(){setBright(0);};
 document.getElementById('highBtn').onclick=function(){setBright(1);};
 updateBright();
+
+// 為什麼這樣改：v60修v59迴圈少大括號吃字只剩最後一字；v59雙色字逐字包66不合併，修整排左半右半一色，預覽逐字切；v58半格全拿掉只留一字雙色，鈕改選字變雙色字加紅字說明；v57拿掉上下▄只留左右▌與一字雙色；v56一字雙色66控制碼實測PTT左白右黃有效，字保留左右切色，預覽CSS漸層硬切50%；v55選字變半格上下左右共用，選幾個變幾個沒選才插入，v54誤會吃字是bug其實是功能；v54左右半格前景是左半背景右半與上下相反要對調，插入不取代選取不吃字；v53半格預覽太小看不清改48px並排4格加標籤，編輯區預設字色純白改PTT灰白#c0c0c0；v52修v51半格程式誤塞進setBright函式裡沒執行拖死LED與載入練習，移回頂層；半格雙色，PTT實測只認▄上下與▌左右，前景是下/左半，背景是上/右半，換方向靠換字加前景背景對應
+// 怎麼測：上下選上紅下黃插入得 *[0;33;41m▄*[m；左右選左黃右紅插入得 *[0;33;41m▌*[m；隱藏色碼模式插入後切顯示色碼開看得到原文，複製貼PTT雙色不變問號
+var halfMode='dual',halfColorA=31,halfColorB=33;
+function halfCodes(){return halfMode==='dual'?[brightMode,halfColorA,66,halfColorB]:[brightMode,halfColorA,halfColorB+10];}
+function halfChar(){return '▌';}
+function updateHalf(){
+ var map={30:'#000000',31:'#800000',32:'#008000',33:'#808000',34:'#000080',35:'#800080',36:'#008080',37:'#c0c0c0'};
+ var bmap={30:'#808080',31:'#ff0000',32:'#00ff00',33:'#ffff00',34:'#0000ff',35:'#ff00ff',36:'#00ffff',37:'#ffffff'};
+ var p=document.getElementById('halfPreview');p.textContent=halfMode==='dual'?'霜霜':halfChar().repeat(4);
+ var fgC=halfColorA,bgC=halfColorB;
+ if(halfMode==='dual'){var lc=brightMode?bmap[halfColorA]:map[halfColorA],rc=brightMode?bmap[halfColorB]:map[halfColorB];p.style.background='linear-gradient(90deg,'+lc+' 0 50%,'+rc+' 50% 100%)';p.style.webkitBackgroundClip='text';p.style.backgroundClip='text';p.style.color='transparent';}
+ else{p.style.webkitBackgroundClip='';p.style.backgroundClip='';p.style.color=brightMode?bmap[fgC]:map[fgC];p.style.background=map[bgC];}
+ document.getElementById('halfALabel').textContent='左色：';
+ document.getElementById('halfBLabel').textContent='右色：';
+ document.querySelectorAll('#halfA button').forEach(function(b){var on=+b.dataset.code===halfColorA;b.style.outline=on?'2px solid #fff':'';});
+ document.querySelectorAll('#halfB button').forEach(function(b){var on=+b.dataset.code===halfColorB;b.style.outline=on?'2px solid #fff':'';});
+}
+colors.forEach(function(c){
+ var b=document.createElement('button');b.textContent='['+c[0]+']';b.dataset.code=c[1];b.style.background=c[3];b.style.color=c[4];
+ b.onclick=function(){halfColorA=c[1];updateHalf();};document.getElementById('halfA').appendChild(b);
+ var b2=document.createElement('button');b2.textContent='['+c[0]+']';b2.dataset.code=c[1];b2.style.background=c[3];b2.style.color=c[4];
+ b2.onclick=function(){halfColorB=c[1];updateHalf();};document.getElementById('halfB').appendChild(b2);
+});
+document.getElementById('halfInsertBtn').onclick=function(){
+ saveHistory();
+ if(showCodes){
+  var s=input.selectionStart,e=input.selectionEnd;
+  var plain=input.value.slice(s,e).replace(/\*\[[0-9;]*m/g,'');
+  if(halfMode==='dual'&&!plain){document.getElementById('msg').textContent=' 先選字再上雙色';return;}
+  var n=plain.length||1;
+  var out=halfMode==='dual'?plain.split('').map(function(ch){return (ch===' '||ch==='\n')?ch:'*['+halfCodes().join(';')+'m'+ch+'*'+'[m';}).join(''):('*['+halfCodes().join(';')+'m'+halfChar()+'*'+'[m').repeat(n);
+  input.setRangeText(out,s,e,'end');
+  input.focus();render();return;
+ }
+ var off=richPlainOffsets();var chars=parseChars(input.value);
+ var at=off?off[0]:chars.length;
+ var n=off?Math.max(off[1]-off[0],1):1;
+ if(halfMode==='dual'&&(!off||off[1]===off[0])){document.getElementById('msg').textContent=' 先選字再上雙色';rich.focus();return;}
+ var repl=[];for(var i=0;i<n;i++){var rc=chars[at+i].ch;repl.push({ch:rc,codes:(rc===' '||rc==='\n')?[]:halfCodes()});}
+ chars.splice.apply(chars,[at,off?off[1]-off[0]:0].concat(repl));
+ input.value=charsToSrc(chars);render();setRichSelection(at,at+n);
+};
+window.__halfReady=true;updateHalf();
 document.getElementById('blinkBtn').onclick=function(){applyColor('blink',5);};
 document.getElementById('reverseBtn').onclick=function(){applyColor('reverse',7);};
 // 為什麼這樣改：點色即上色，選取已包色碼時合併/取消，不用套用按鈕也不疊層
@@ -197,29 +249,34 @@ function insert(t){var s=input.selectionStart;input.setRangeText(t,s,s,'end');in
 function render(){fitInput();if(window.__syncRich)syncRich();
  var parts=input.value.split(/(\*\[[0-9;]*m)/g);
  preview.innerHTML='';
- var fg='#c0c0c0',bg='transparent',bgCode=40,blink=false,bright=false,reverse=false;
+ var fg='#c0c0c0',bg='transparent',bgCode=40,blink=false,bright=false,reverse=false,dual=null;
  // 為什麼這樣改：預覽照VGA16色，暗黃#808000，量過實機截圖像素#7f8000
  var map={30:'#000000',31:'#800000',32:'#008000',33:'#808000',34:'#000080',35:'#800080',36:'#008080',37:'#c0c0c0'};
  var bmap={30:'#808080',31:'#ff0000',32:'#00ff00',33:'#ffff00',34:'#0000ff',35:'#ff00ff',36:'#00ffff',37:'#ffffff'};
  parts.forEach(function(p){
   var m=p.match(/^\*\[([0-9;]*)m$/);
   if(m){
-   if(m[1]===''||m[1]==='0'){fg='#c0c0c0';bg='transparent';bgCode=40;blink=false;bright=false;reverse=false;return;}
+   if(m[1]===''||m[1]==='0'){fg='#c0c0c0';bg='transparent';bgCode=40;blink=false;bright=false;reverse=false;dual=null;return;}
    var codes=m[1].split(';').map(Number);bright=codes.indexOf(1)>=0;
    if(codes.indexOf(5)>=0)blink=true;
    if(codes.indexOf(7)>=0)reverse=true;
+   var di=codes.indexOf(66);
+   if(di>0){var lf=codes.slice(0,di).filter(function(c){return c>=30&&c<=37;}).pop(),rf=codes.slice(di+1).filter(function(c){return c>=30&&c<=37;}).pop();if(lf&&rf)dual=[bright?bmap[lf]:map[lf],bright?bmap[rf]:map[rf]];}
    codes.forEach(function(code){
     if(code>=30&&code<=37)fg=bright?bmap[code]:map[code];
     if(code>=40&&code<=47){bg=map[code-10];bgCode=code;}
    });return;
   }
   if(!p)return;
-  var span=document.createElement('span');span.textContent=p;
+  var pieces=dual?p.split(''):[p];
+  pieces.forEach(function(pc){
+  var span=document.createElement('span');span.textContent=pc;
   // 為什麼這樣改：7反相預覽前景背景對調，預設底是黑
   // 為什麼這樣改：反相後背景變字色，PTT高亮也套上去，43變高亮黃字
-  span.style.color=reverse?(bg==='transparent'?'#000':bright?bmap[bgCode-10]:bg):fg;span.style.background=reverse?fg:bg;
+  if(dual){span.style.background='linear-gradient(90deg,'+dual[0]+' 0 50%,'+dual[1]+' 50% 100%)';span.style.webkitBackgroundClip='text';span.style.backgroundClip='text';span.style.color='transparent';}else{span.style.color=reverse?(bg==='transparent'?'#000':bright?bmap[bgCode-10]:bg):fg;span.style.background=reverse?fg:bg;}
   if(blink)span.className='blink';
   preview.appendChild(span);
+  });
  });
  var cur=document.createElement('span');cur.className='cursor';cur.textContent=' ';
  preview.appendChild(cur);
@@ -244,7 +301,7 @@ function charsToSrc(chars){
  var out='',i=0;
  while(i<chars.length){
   var key=chars[i].codes.join(';'),j=i,txt='';
-  while(j<chars.length&&chars[j].codes.join(';')===key){txt+=chars[j].ch;j++;}
+  while(j<chars.length&&chars[j].codes.join(';')===key){txt+=chars[j].ch;j++;if(chars[i].codes.indexOf(66)>=0)break;}
   var has=chars[i].codes.some(function(x){return x>=30||x===5||x===7;});
   out+=has?'*['+key+'m'+txt+'*'+'[m':txt;
   i=j;
@@ -256,7 +313,8 @@ function styleFor(codes){
  var bmap={30:'#808080',31:'#ff0000',32:'#00ff00',33:'#ffff00',34:'#0000ff',35:'#ff00ff',36:'#00ffff',37:'#ffffff'};
  var bright=codes.indexOf(1)>=0,fg='#c0c0c0',bg='transparent',bgCode=40,reverse=codes.indexOf(7)>=0;
  codes.forEach(function(c){if(c>=30&&c<=37)fg=bright?bmap[c]:map[c];if(c>=40&&c<=47){bg=map[c-10];bgCode=c;}});
- return {color:reverse?(bg==='transparent'?'#000':bright?bmap[bgCode-10]:bg):fg,background:reverse?fg:bg,blink:codes.indexOf(5)>=0};
+ var di=codes.indexOf(66),dual=null;if(di>0){var lf=codes.slice(0,di).filter(function(c){return c>=30&&c<=37;}).pop(),rf=codes.slice(di+1).filter(function(c){return c>=30&&c<=37;}).pop();if(lf&&rf)dual=[bright?bmap[lf]:map[lf],bright?bmap[rf]:map[rf]];}
+ return {color:reverse?(bg==='transparent'?'#000':bright?bmap[bgCode-10]:bg):fg,background:reverse?fg:bg,blink:codes.indexOf(5)>=0,dual:dual};
 }
 function syncRich(){
  if(suppressSync)return;
@@ -266,9 +324,9 @@ function syncRich(){
  var i=0;
  while(i<chars.length){
   var key=chars[i].codes.join(';'),j=i,txt='';
-  while(j<chars.length&&chars[j].codes.join(';')===key){txt+=chars[j].ch;j++;}
+  while(j<chars.length&&chars[j].codes.join(';')===key){txt+=chars[j].ch;j++;if(chars[i].codes.indexOf(66)>=0)break;}
   var span=document.createElement('span');span.textContent=txt;span.dataset.codes=key;
-  var st=styleFor(chars[i].codes);span.style.color=st.color;span.style.background=st.background;
+  var st=styleFor(chars[i].codes);if(st.dual){span.style.background='linear-gradient(90deg,'+st.dual[0]+' 0 50%,'+st.dual[1]+' 50% 100%)';span.style.webkitBackgroundClip='text';span.style.backgroundClip='text';span.style.color='transparent';}else{span.style.color=st.color;span.style.background=st.background;}
   if(st.blink)span.className='blink';
   rich.appendChild(span);i=j;
  }
