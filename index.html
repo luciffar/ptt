@@ -37,8 +37,28 @@ background:linear-gradient(180deg,transparent,rgba(255,255,255,.07),transparent)
 animation:crtRoll 7s linear infinite}
 @keyframes crtRoll{from{top:-70px}to{top:360px}}
 @keyframes crtFlicker{from{opacity:.92}to{opacity:1}}
-</style></head><body>
-<div class="title" id="titleBar">【<span id="siteTitle"></span>】 BBS文字上色 (by luciffar) v60 +【寵物無限城】 <span id="clock" style="float:right"></span><br>
+header{position:sticky;top:0;z-index:50;background:rgba(5,6,7,.92);backdrop-filter:blur(10px);border-bottom:1px solid #8a6d1f;box-shadow:0 1px 0 rgba(240,192,64,.25),0 10px 30px rgba(0,0,0,.55);margin:-8px -8px 8px;font-family:sans-serif}
+.nav{max-width:1440px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+.brand img{width:44px;height:44px;object-fit:cover;border-radius:50%;border:1px solid #8a6d1f}
+.brand .zh{font-weight:900;font-size:19px;letter-spacing:.06em;line-height:1.1;color:#fff}
+.brand .en{color:#00e5ff;font-size:13px;letter-spacing:.08em;line-height:1.2}
+#navToggle,#bgReset{background:transparent;color:#f0c040;border:1px solid #8a6d1f;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:bold;cursor:pointer;white-space:nowrap;font-family:sans-serif}
+.navArrow{color:#f33;font-size:18px;font-weight:900;text-shadow:0 0 8px rgba(255,51,51,.9);vertical-align:-2px}
+.nav-tools{display:flex;gap:8px;flex-wrap:wrap;order:3;width:100%;justify-content:flex-end;align-items:center}
+.nav-tools.closed{display:none}
+.nav-tools a{text-decoration:none;font-weight:900;font-size:14px;min-height:44px;display:inline-flex;align-items:center;padding:8px 13px;border:1px solid;border-radius:999px;white-space:nowrap;background:rgba(0,0,0,.35)}
+.nav-tools a:hover{filter:brightness(1.3)}
+.tool-hall{color:#fff;border-color:#fff}.tool-sub{color:#4da3ff;border-color:#4da3ff}.tool-ptt{color:#1dff5a;border-color:#1dff5a}.tool-pet{color:#ff9f1c;border-color:#ff9f1c}.tool-think{color:#ff6b9d;border-color:#ff6b9d}.tool-pic{color:#f0c040;border-color:#f0c040}.tool-list{color:#c792ff;border-color:#c792ff}.tool-lang{color:#00e5ff;border-color:#00e5ff}
+#ver{color:#f0c040;font-weight:bold}
+footer{margin-top:12px;border-top:1px solid #f0c040;padding:14px 8px 34px;background:#050607;text-align:center;font-family:monospace}
+footer .copy{color:#f0c040;font-size:clamp(15px,4.5vw,20px);font-weight:bold}
+footer .copy-zh{color:#fff;font-size:15px;margin-top:4px}
+footer .to-top{display:inline-block;margin-top:10px;color:#00e5ff;text-decoration:none;font-weight:bold}
+</style></head><body id="top"><header><div class="nav"><a class="brand" href="#top"><img src="https://luciffar.github.io/assets/logo.jpg" alt="Luciffar logo"><span><span class="zh">PTT文字上色站</span><br><span class="en">Luciffar PTT Color</span></span></a><button id="navToggle" type="button">收合 <span class="navArrow">◀</span></button><span style="color:#f0c040;font-size:13px;font-weight:bold">背景</span><input id="bgRange" type="range" min="0" max="40" value="0" style="width:90px"><button id="bgReset" type="button">回預設全黑</button><div class="nav-tools" aria-label="路西法家族工具站"><a class="tool-hall" href="https://luciffar.github.io/" target="_blank" rel="noopener">🛸 路西法遊戲廳 ↗</a><a class="tool-sub" href="https://luciffar.github.io/sub/" target="_blank" rel="noopener">🎬 字幕接圖 ↗</a><a class="tool-ptt" href="https://luciffar.github.io/ptt">🐾 PTT文字上色</a><a class="tool-pet" href="https://luciffar.github.io/pet" target="_blank" rel="noopener">🏰 寵物無限城 ↗</a><a class="tool-think" href="https://luciffar.streamlit.app/" target="_blank" rel="noopener">🧠 路西法智庫 ↗</a><a class="tool-pic" href="https://luciffar.github.io/pic/" target="_blank" rel="noopener">🖼 路西法批次開圖 ↗</a><a class="tool-list" href="https://luciffar.github.io/list" target="_blank" rel="noopener">📋 家族列表 ↗</a><span id="ver">v67</span></div></div></header>
+<script>(function(){var t=document.getElementById('navToggle'),n=document.querySelector('.nav-tools');t.onclick=function(){var c=n.classList.toggle('closed');t.innerHTML=(c?'家族':'收合')+' <span class="navArrow">◀</span>';};var br=document.getElementById('bgRange');function applyBg(v){document.body.style.background='hsl(220,30%,'+v+'%)';try{localStorage.setItem('pttBg',v);}catch(e){}}var saved=0;try{saved=+localStorage.getItem('pttBg')||0;}catch(e){}br.value=saved;applyBg(saved);br.oninput=function(){applyBg(+br.value);};document.getElementById('bgReset').onclick=function(){br.value=0;applyBg(0);};})();</script>
+
+<div class="title" id="titleBar">【<span id="siteTitle"></span>】 BBS文字上色 (by luciffar) v67 +【寵物無限城】 <span id="clock" style="float:right"></span><br>
 <button id="ledModeBtn">[標題列LED模式：單色呼吸]</button><button id="ledStopBtn">[標題列LED停止]</button><button id="ledSpeedBtn">[標題列LED速度：慢]</button><button id="themeBtn">[主題隨機變色]</button></div>
 <div class="grid">
 <div>
@@ -55,7 +75,7 @@ animation:crtRoll 7s linear infinite}
 <button id="undoBtn">[退回上一步 Ctrl+Z]</button><button id="redoBtn">[重做下一步 Ctrl+Y]</button>
 <button id="copyBtn">[一鍵複製]</button><button id="codeToggleBtn">[顯示色碼：關]</button><span id="msg"></span>
 </div>
-<div class="box"><h3>編輯區</h3><div id="rich" contenteditable="true" spellcheck="false" style="min-height:70px;white-space:pre-wrap;word-break:break-all;line-height:1.5;background:#000;color:#c0c0c0;border:2px solid var(--theme,#ffff00);font-family:monospace;font-size:16px;padding:8px;outline:none"></div><textarea id="input" style="display:none" placeholder="在這裡打字或貼上文章，選1個字也能上色"></textarea></div>
+<div class="box"><h3>編輯區</h3><div id="rich" contenteditable="true" spellcheck="false" style="min-height:70px;white-space:pre-wrap;word-break:break-all;line-height:1.5;background:#000;color:#c0c0c0;border:2px solid var(--theme,#ffff00);font-family:monospace;font-size:16px;padding:8px;outline:none"></div><div id="lineWarn" style="color:#ff0000;font-weight:bold"></div><textarea id="input" style="display:none" placeholder="在這裡打字或貼上文章，選1個字也能上色"></textarea></div>
 <div class="box"><h3>實機預覽</h3><div id="preview"></div><div class="status"> 瀏覽 第 1/1 頁 (100%)  目前顯示: 第 01~24 行  --More--</div></div>
 </div>
 <div>
@@ -63,7 +83,7 @@ animation:crtRoll 7s linear infinite}
 舉頭望明月低頭思故鄉</div><br>
 <button id="loadPoemBtn">[載入練習]</button><button id="copyPoemBtn">[複製詩]</button>
 </div>
-<div class="box"><h3>說明 使用說明</h3><div style="white-space:pre-wrap;line-height:1.6">1. 按 [載入練習]，或自己貼文章進編輯區
+<div class="box" id="helpBox"><h3>說明 使用說明</h3><div style="white-space:pre-wrap;line-height:1.6">1. 按 [載入練習]，或自己貼文章進編輯區
 2. 反白選字，選1個字也可以
 3. 按文字色，馬上上色，選取會留著
 4. 再按背景色 / 閃爍 / 反相，自動合併同一組色碼
@@ -77,7 +97,7 @@ animation:crtRoll 7s linear infinite}
 12. 貼上直接變色，看不到色碼是正常的
 13. [複製詩] 只複製練習詩純文字，不帶色碼
 14. [顯示色碼：關] 預設隱藏色碼直接選字上色，按開可看/改色碼原文
-15. 雙色字教學：先選左色、右色，看大預覽對了，在編輯區選字，按 [選字變雙色字]，字保留、左半右半不同色，選幾個變幾個。完成照常按 [一鍵複製] 貼去PTT。</div></div>
+15. 雙色字教學：先選左色、右色，看大預覽對了，在編輯區選字，按 [選字變雙色字]，字保留、左半右半不同色，選幾個變幾個。完成照常按 [一鍵複製] 貼去PTT。注意：雙色字要用終端機看，PTT Web版不支援66，只會剩右邊顏色，不是沒上色。</div></div>
 </div>
 </div>
 <script>
@@ -144,7 +164,7 @@ document.getElementById('normalBtn').onclick=function(){setBright(0);};
 document.getElementById('highBtn').onclick=function(){setBright(1);};
 updateBright();
 
-// 為什麼這樣改：v60修v59迴圈少大括號吃字只剩最後一字；v59雙色字逐字包66不合併，修整排左半右半一色，預覽逐字切；v58半格全拿掉只留一字雙色，鈕改選字變雙色字加紅字說明；v57拿掉上下▄只留左右▌與一字雙色；v56一字雙色66控制碼實測PTT左白右黃有效，字保留左右切色，預覽CSS漸層硬切50%；v55選字變半格上下左右共用，選幾個變幾個沒選才插入，v54誤會吃字是bug其實是功能；v54左右半格前景是左半背景右半與上下相反要對調，插入不取代選取不吃字；v53半格預覽太小看不清改48px並排4格加標籤，編輯區預設字色純白改PTT灰白#c0c0c0；v52修v51半格程式誤塞進setBright函式裡沒執行拖死LED與載入練習，移回頂層；半格雙色，PTT實測只認▄上下與▌左右，前景是下/左半，背景是上/右半，換方向靠換字加前景背景對應
+// 為什麼這樣改：v63以手動計數器v62為底，版號對齊，爆行警告，預覽66只第一字雙色照PTT；v61說明加Web版不支援66只剩右色；v60修v59迴圈少大括號吃字只剩最後一字；v59雙色字逐字包66不合併，修整排左半右半一色，預覽逐字切；v58半格全拿掉只留一字雙色，鈕改選字變雙色字加紅字說明；v57拿掉上下▄只留左右▌與一字雙色；v56一字雙色66控制碼實測PTT左白右黃有效，字保留左右切色，預覽CSS漸層硬切50%；v55選字變半格上下左右共用，選幾個變幾個沒選才插入，v54誤會吃字是bug其實是功能；v54左右半格前景是左半背景右半與上下相反要對調，插入不取代選取不吃字；v53半格預覽太小看不清改48px並排4格加標籤，編輯區預設字色純白改PTT灰白#c0c0c0；v52修v51半格程式誤塞進setBright函式裡沒執行拖死LED與載入練習，移回頂層；半格雙色，PTT實測只認▄上下與▌左右，前景是下/左半，背景是上/右半，換方向靠換字加前景背景對應
 // 怎麼測：上下選上紅下黃插入得 *[0;33;41m▄*[m；左右選左黃右紅插入得 *[0;33;41m▌*[m；隱藏色碼模式插入後切顯示色碼開看得到原文，複製貼PTT雙色不變問號
 var halfMode='dual',halfColorA=31,halfColorB=33;
 function halfCodes(){return halfMode==='dual'?[brightMode,halfColorA,66,halfColorB]:[brightMode,halfColorA,halfColorB+10];}
@@ -247,6 +267,7 @@ function apply(code){
 }
 function insert(t){var s=input.selectionStart;input.setRangeText(t,s,s,'end');input.focus();render();}
 function render(){fitInput();if(window.__syncRich)syncRich();
+ var lw=document.getElementById('lineWarn');if(lw){var bad=[];input.value.split('\n').forEach(function(ln,i){if(ln.length>240)bad.push('第'+(i+1)+'行太長('+ln.length+')');});lw.textContent=bad.length?'⚠ '+bad.join('、')+'，貼PTT可能切斷色碼，請先換行':'';}
  var parts=input.value.split(/(\*\[[0-9;]*m)/g);
  preview.innerHTML='';
  var fg='#c0c0c0',bg='transparent',bgCode=40,blink=false,bright=false,reverse=false,dual=null;
@@ -269,11 +290,11 @@ function render(){fitInput();if(window.__syncRich)syncRich();
   }
   if(!p)return;
   var pieces=dual?p.split(''):[p];
-  pieces.forEach(function(pc){
+  pieces.forEach(function(pc,pi){
   var span=document.createElement('span');span.textContent=pc;
   // 為什麼這樣改：7反相預覽前景背景對調，預設底是黑
   // 為什麼這樣改：反相後背景變字色，PTT高亮也套上去，43變高亮黃字
-  if(dual){span.style.background='linear-gradient(90deg,'+dual[0]+' 0 50%,'+dual[1]+' 50% 100%)';span.style.webkitBackgroundClip='text';span.style.backgroundClip='text';span.style.color='transparent';}else{span.style.color=reverse?(bg==='transparent'?'#000':bright?bmap[bgCode-10]:bg):fg;span.style.background=reverse?fg:bg;}
+  if(dual&&pi===0){span.style.background='linear-gradient(90deg,'+dual[0]+' 0 50%,'+dual[1]+' 50% 100%)';span.style.webkitBackgroundClip='text';span.style.backgroundClip='text';span.style.color='transparent';}else{span.style.color=dual?dual[1]:(reverse?(bg==='transparent'?'#000':bright?bmap[bgCode-10]:bg):fg);span.style.background=reverse&&!dual?fg:bg;}
   if(blink)span.className='blink';
   preview.appendChild(span);
   });
@@ -469,7 +490,7 @@ tickClock();setInterval(tickClock,1000);
 fitInput();
 
 </script><div id="petBox" style="border:2px solid #0f0;margin-top:12px;background:#000;position:relative;overflow:hidden;font-family:monospace;color:#0f0">
-<div id="cmdBox" style="padding:6px;background:#050607;border-bottom:2px solid #0f0"><span style="color:#1dff5a">【<span id="petTitle">寵物無限城</span>】寵物陪伴：不能入口寬、出口窄，我們預設範圍直接開最大；寵物最重要的是陪伴。第一彈貓狗，之後更新更多寵物陪伴加入【寵物無限城】，還會追加台詞包，敬請期待！</span><br><span style="color:#00e5ff">提示：某些動作可以自由組合，例如：彈跳球＋旋轉、飛行＋彩虹殘影＋分身；移動類「飛行／彈跳球／追滑鼠」三選一。</span><br>
+<div id="cmdBox" style="padding:6px;background:#050607;border-bottom:2px solid #0f0"><span style="color:#1dff5a">【<span id="petTitle">寵物無限城</span>】寵物陪伴：不能入口寬、出口窄，我們預設範圍直接開最大；寵物最重要的是陪伴。第一彈貓狗，之後更新更多寵物陪伴加入【寵物無限城】，還會追加台詞包，敬請期待！</span><br><span style="color:#f0c040;font-weight:bold">這裡是閹割簡易版，完整版【寵物無限城】已經上線，可以自訂寵物、自訂背景 👉 <a href="https://luciffar.github.io/pet" target="_blank" rel="noopener" style="color:#f0c040">點我去完整版</a></span><br><span style="color:#00e5ff">提示：某些動作可以自由組合，例如：彈跳球＋旋轉、飛行＋彩虹殘影＋分身；移動類「飛行／彈跳球／追滑鼠」三選一。</span><br>
 <button data-a="cat">[換貓]</button><button data-a="dog">[換狗]</button><button data-a="bgcat">[🌃九份夜景]</button><button data-a="bgdog">[🌳大安森林]</button><button data-a="loop">[順序播]</button><button data-a="ping">[來回播]</button><button data-a="pause">[暫停/繼續]</button><br>
 速度 <input type="range" id="spd" min="60" max="600" value="220"><span id="spdV">220</span>毫秒 活動範圍 <input type="range" id="rng" min="0" max="0" value="0"><span id="rngV">600</span>px<br>
 <button data-a="jump">[跳躍]</button><button data-a="fly">[飛行]</button><button data-a="bounce">[彈跳球]</button><button data-a="spin">[旋轉]</button><button data-a="tele">[瞬移]</button>
@@ -480,11 +501,11 @@ fitInput();
 <div id="bg0" style="position:absolute;inset:0;background-repeat:repeat-x;background-size:720px 360px"></div>
 <!-- v47 獨立月亮：遠景圖已修掉月亮，月亮改獨立元素固定位置，避免鏡像接圖複製兩顆 -->
 <!-- v48 月亮改用原圖切下的 moon.png，程式畫的平面圓太假 -->
-<img id="moon" src="moon.png" alt="" style="position:absolute;left:62%;top:10px;width:52px;height:52px;filter:drop-shadow(0 0 14px rgba(245,238,200,.55));pointer-events:none">
+<img id="moon" src="img/moon.png" alt="" style="position:absolute;left:62%;top:10px;width:52px;height:52px;filter:drop-shadow(0 0 14px rgba(245,238,200,.55));pointer-events:none">
 <div id="bg1" style="position:absolute;inset:0;background-repeat:repeat-x;background-size:720px 360px"></div>
 <div id="bg2" style="position:absolute;inset:0;background-repeat:repeat-x;background-size:720px 360px"></div>
 <div id="crt" style="display:none"><div id="crtBar"></div></div><div id="bubble" style="position:absolute;z-index:6;background:#fff;color:#000;padding:4px 8px;display:none"></div>
-<div id="wandCur" style="position:absolute;z-index:7;font-size:34px;display:none;pointer-events:none">🪶</div><div id="dizzy" style="position:absolute;z-index:7;font-size:22px;display:none;pointer-events:none">💫</div><div id="pet" style="z-index:5;width:140px;height:140px;position:absolute;bottom:4px;left:0;background-image:url(cat-8frame.png);background-size:560px 280px;image-rendering:pixelated;cursor:pointer;transform-origin:50% 100%"></div></div></div>
+<div id="wandCur" style="position:absolute;z-index:7;font-size:34px;display:none;pointer-events:none">🪶</div><div id="dizzy" style="position:absolute;z-index:7;font-size:22px;display:none;pointer-events:none">💫</div><div id="pet" style="z-index:5;width:140px;height:140px;position:absolute;bottom:4px;left:0;background-image:url(img/cat-8frame.png);background-size:560px 280px;image-rendering:pixelated;cursor:pointer;transform-origin:50% 100%"></div></div></div>
 <script>
 // 為什麼這樣改：指令區演出區分開，狗轉身鏡像校正，飛行彈跳球追滑鼠互斥
 // 怎麼測：每顆按鈕按一次有效，再按一次取消，拉桿即時變
@@ -508,7 +529,7 @@ var bgEls=[document.getElementById('bg0'),document.getElementById('bg1'),documen
 // v46 背景可選：bgScene 與 species 拆開，換寵物不換背景，背景按鈕獨立切換
 // 怎麼測：貓按大安森林背景換大安寵物還是貓，狗按九份夜景同理，樹冠上推跟著背景走
 var bgScene='cat';
-var bgFiles={cat:['cat-bg-far.png','cat-bg-mid.png','cat-bg-near.png'],dog:['dog-bg-far.png','dog-bg-mid.png','dog-bg-near.png']};
+var bgFiles={cat:['img/cat-bg-far.png','img/cat-bg-mid.png','img/cat-bg-near.png'],dog:['img/dog-bg-far.png','img/dog-bg-mid.png','img/dog-bg-near.png']};
 var bgStrips=bgEls.map(function(el){
  var strip=document.createElement('div');
  strip.style.cssText='position:absolute;left:0;top:0;width:4320px;height:360px';
@@ -550,7 +571,7 @@ if(on.catnip)for(var i=0;i<24;i++){var p=document.createElement('div');p.textCon
 p.style.cssText='position:absolute;z-index:4;font-size:18px;left:'+(e.clientX-r.left+(Math.random()*120-60))+'px;top:'+(e.clientY-r.top-40-Math.random()*60)+'px;transition:all 1.2s;pointer-events:none';
 box.appendChild(p);(function(p){requestAnimationFrame(function(){p.style.transform='translateY(70px) rotate(160deg)';p.style.opacity=0;});setTimeout(function(){p.remove();},1300);})(p);}};
 document.querySelectorAll('#petBox button:not(#crtBtn)').forEach(function(b){b.onclick=function(){var a=b.dataset.a;if(a!='wand'&&a!='catnip'&&a!='bgcat'&&a!='bgdog'){state='';target=null;}
-if(a=='cat'||a=='dog'){species=a;pet.style.backgroundImage='url('+a+'-8frame.png)';clones.forEach(function(c){c.style.backgroundImage=pet.style.backgroundImage;});}
+if(a=='cat'||a=='dog'){species=a;pet.style.backgroundImage='url(img/'+a+'-8frame.png)';clones.forEach(function(c){c.style.backgroundImage=pet.style.backgroundImage;});}
 else if(a=='bgcat'||a=='bgdog'){bgScene=(a=='bgcat'?'cat':'dog');setBg();}
 else if(seqs[a])mode=a;else if(a=='pause')playing=!playing;
 else if(a=='talk')say();else if(a=='scare'){on={};clones.forEach(function(c){c.remove();});clones=[];scale=1;rot=0;document.querySelectorAll('#petBox button:not(#crtBtn)').forEach(function(x){x.style.background='';});vy=9;vx=(Math.random()>.5?6:-6);say();}else if(a=='reset'){on={};clones.forEach(function(c){c.remove();});clones=[];scale=1;rot=0;document.querySelectorAll('#petBox button:not(#crtBtn)').forEach(function(x){x.style.background='';});x=0;y=0;vx=1.4;vy=0;}else if(a=='jump')vy=9;else if(a=='tele'){x=Math.random()*Math.max(0,box.clientWidth-140*scale);y=Math.random()*Math.max(0,360-140*scale);}
@@ -596,9 +617,8 @@ bub.style.left=Math.min(box.clientWidth-110,x+90)+'px';bub.style.bottom=Math.min
 requestAnimationFrame(tick);}
 requestAnimationFrame(tick);})();
 </script>
-<div style="margin-top:12px;border-top:1px solid #f0c040;padding:10px 8px;background:#050607;text-align:center;font-family:monospace;font-size:24px;font-weight:bold">
-<a href="https://luciffar.github.io/" target="_blank" rel="noopener" style="color:#1dff5a;text-decoration:none;margin:0 14px">路西法遊戲廳</a>
-<a href="https://luciffar.github.io/sub" target="_blank" rel="noopener" style="color:#f0c040;text-decoration:none;margin:0 14px">路西法字幕接圖</a>
-<a href="https://luciffar.streamlit.app/" target="_blank" rel="noopener" style="color:#00e5ff;text-decoration:none;margin:0 14px">路西法智庫</a>
-</div>
+<footer><div class="copy">© 2026 LUCIFFAR AI. All rights reserved.</div><div class="copy-zh">路西法AI家族版權所有</div><a class="to-top" href="#top">⬆ 回最上面</a></footer>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b78ad6f5d2964ea395559364d6f6c742"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body></html>
