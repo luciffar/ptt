@@ -56,7 +56,7 @@ footer{margin-top:12px;border-top:1px solid #f0c040;padding:14px 8px 34px;backgr
 footer .copy{color:#f0c040;font-size:clamp(15px,4.5vw,20px);font-weight:bold}
 footer .copy-zh{color:#fff;font-size:15px;margin-top:4px}
 footer .to-top{display:inline-block;margin-top:10px;color:#00e5ff;text-decoration:none;font-weight:bold}
-</style></head><body id="top"><header style="position:relative"><span id="ver" style="position:absolute;top:6px;right:12px;color:#f0c040;font-weight:bold">v82</span><div class="nav"><a class="brand" href="#top"><img src="https://luciffar.github.io/assets/logo.jpg" alt="Luciffar logo"><span><span class="zh">PTT文字上色站</span><br><span class="en">Luciffar PTT Color</span></span></a><a class="jumpPill" style="color:#39ff6a;border-color:#39ff6a" href="#startBox" data-jump="startBox">▶ 開始</a><a class="jumpPill" style="color:#ffe600;border-color:#ffe600" href="#helpBox" data-jump="helpBox">📖 說明</a><a class="jumpPill" style="color:#ff6ee7;border-color:#ff6ee7" href="#petBox" data-jump="petBox">🐾 寵物</a><a class="jumpPill" style="color:#ff9f1a;border-color:#ff9f1a" href="#tutorialBox" data-jump="tutorialBox">🎛 自訂版面教學</a><button id="navToggle" type="button">收合 <span class="navArrow">◀</span></button><span style="color:#f0c040;font-size:13px;font-weight:bold">背景</span><input id="bgRange" type="range" min="0" max="40" value="0" style="width:90px"><button id="bgReset" type="button">回預設全黑</button><button id="layoutDragBtn" type="button">版面拖拉：關</button><button id="layoutResetBtn" type="button">版面還原</button><div class="nav-tools" aria-label="路西法家族工具站"><a class="tool-hall" href="https://luciffar.github.io/" target="_blank" rel="noopener">🛸 路西法遊戲廳 ↗</a><a class="tool-sub" href="https://luciffar.github.io/sub/" target="_blank" rel="noopener">🎬 字幕接圖 ↗</a><a class="tool-ptt" href="https://luciffar.github.io/ptt">🐾 PTT文字上色</a><a class="tool-pet" href="https://luciffar.github.io/pet" target="_blank" rel="noopener">🏰 寵物無限城 ↗</a><a class="tool-think" href="https://luciffar.streamlit.app/" target="_blank" rel="noopener">🧠 路西法智庫 ↗</a><a class="tool-pic" href="https://luciffar.github.io/pic/" target="_blank" rel="noopener">🖼 路西法批次開圖 ↗</a><a class="tool-list" href="https://luciffar.github.io/list" target="_blank" rel="noopener">📋 家族列表 ↗</a></div></div></header>
+</style></head><body id="top"><header style="position:relative"><span id="ver" style="position:absolute;top:6px;right:12px;color:#f0c040;font-weight:bold">v83</span><div class="nav"><a class="brand" href="#top"><img src="https://luciffar.github.io/assets/logo.jpg" alt="Luciffar logo"><span><span class="zh">PTT文字上色站</span><br><span class="en">Luciffar PTT Color</span></span></a><a class="jumpPill" style="color:#39ff6a;border-color:#39ff6a" href="#startBox" data-jump="startBox">▶ 開始</a><a class="jumpPill" style="color:#ffe600;border-color:#ffe600" href="#helpBox" data-jump="helpBox">📖 說明</a><a class="jumpPill" style="color:#ff6ee7;border-color:#ff6ee7" href="#petBox" data-jump="petBox">🐾 寵物</a><a class="jumpPill" style="color:#ff9f1a;border-color:#ff9f1a" href="#tutorialBox" data-jump="tutorialBox">🎛 自訂版面教學</a><button id="navToggle" type="button">收合 <span class="navArrow">◀</span></button><span style="color:#f0c040;font-size:13px;font-weight:bold">背景</span><input id="bgRange" type="range" min="0" max="40" value="0" style="width:90px"><button id="bgReset" type="button">回預設全黑</button><button id="layoutDragBtn" type="button">版面拖拉：關</button><button id="layoutResetBtn" type="button">版面還原</button><div class="nav-tools" aria-label="路西法家族工具站"><a class="tool-hall" href="https://luciffar.github.io/" target="_blank" rel="noopener">🛸 路西法遊戲廳 ↗</a><a class="tool-sub" href="https://luciffar.github.io/sub/" target="_blank" rel="noopener">🎬 字幕接圖 ↗</a><a class="tool-ptt" href="https://luciffar.github.io/ptt">🐾 PTT文字上色</a><a class="tool-pet" href="https://luciffar.github.io/pet" target="_blank" rel="noopener">🏰 寵物無限城 ↗</a><a class="tool-think" href="https://luciffar.streamlit.app/" target="_blank" rel="noopener">🧠 路西法智庫 ↗</a><a class="tool-pic" href="https://luciffar.github.io/pic/" target="_blank" rel="noopener">🖼 路西法批次開圖 ↗</a><a class="tool-list" href="https://luciffar.github.io/list" target="_blank" rel="noopener">📋 家族列表 ↗</a></div></div></header>
 <script>(function(){var t=document.getElementById('navToggle'),n=document.querySelector('.nav-tools');document.querySelectorAll('.jumpPill').forEach(function(p){p.onclick=function(e){e.preventDefault();n.classList.add('closed');t.innerHTML='家族 <span class="navArrow">◀</span>';if(p.dataset.jump==='helpBox'){document.getElementById('helpBody').style.display='block';document.getElementById('helpArrow').textContent='▼';}document.getElementById(p.dataset.jump).scrollIntoView({behavior:'smooth'});};});t.onclick=function(){var c=n.classList.toggle('closed');t.innerHTML=(c?'家族':'收合')+' <span class="navArrow">◀</span>';};var br=document.getElementById('bgRange');function applyBg(v){document.body.style.background='hsl(220,30%,'+v+'%)';try{localStorage.setItem('pttBg',v);}catch(e){}}var saved=0;try{saved=+localStorage.getItem('pttBg')||0;}catch(e){}br.value=saved;applyBg(saved);br.oninput=function(){applyBg(+br.value);};document.getElementById('bgReset').onclick=function(){br.value=0;applyBg(0);};})();</script>
 
 <div class="title" id="titleBar" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 8px">
@@ -68,25 +68,25 @@ footer .to-top{display:inline-block;margin-top:10px;color:#00e5ff;text-decoratio
 </div>
 <div class="grid" id="mainGrid">
 <div id="colLeft">
-<div class="box"><h3>編輯區</h3><div id="rich" contenteditable="true" spellcheck="false" style="min-height:70px;white-space:pre-wrap;word-break:break-all;line-height:1.5;background:#000;color:#c0c0c0;border:2px solid var(--theme,#ffff00);font-family:monospace;font-size:16px;padding:8px;outline:none"></div><div id="lineWarn" style="color:#ff0000;font-weight:bold"></div><textarea id="input" style="display:none" placeholder="在這裡打字或貼上文章，選1個字也能上色"></textarea></div>
-<div class="box"><h3>實機預覽</h3><div id="preview"></div><div class="status"> 瀏覽 第 1/1 頁 (100%)  目前顯示: 第 01~24 行  --More--</div></div>
+<div class="box" style="--theme:#ffb6d9"><h3>編輯區</h3><div id="rich" contenteditable="true" spellcheck="false" style="min-height:70px;white-space:pre-wrap;word-break:break-all;line-height:1.5;background:#000;color:#c0c0c0;border:2px solid var(--theme,#ffff00);font-family:monospace;font-size:16px;padding:8px;outline:none"></div><div id="lineWarn" style="color:#ff0000;font-weight:bold"></div><textarea id="input" style="display:none" placeholder="在這裡打字或貼上文章，選1個字也能上色"></textarea></div>
+<div class="box" style="--theme:#a8e6ff"><h3>實機預覽</h3><div id="preview"></div><div class="status"> 瀏覽 第 1/1 頁 (100%)  目前顯示: 第 01~24 行  --More--</div></div>
 </div>
 <div id="colDivider" title="拖拉調整欄寬" style="cursor:col-resize;background:#555;min-height:40px;border-radius:3px"></div>
 <div id="colRight">
-<div class="box" id="startBox"><h3>功能</h3>
+<div class="box" id="startBox" style="--theme:#a8ffc8"><h3>功能</h3>
 <button id="normalBtn">[普通]</button><button id="highBtn">[高亮]</button><button id="blinkBtn">[閃爍]</button><button id="reverseBtn">[反相]</button><button id="resetBtn">[還原]</button>
 <button id="clearCodeBtn">[清除全部色碼]</button><button id="clearAllBtn">[清除全部文字+色碼]</button><br>
 <button id="undoBtn">[退回上一步 Ctrl+Z]</button><button id="redoBtn">[重做下一步 Ctrl+Y]</button>
 <button id="copyBtn">[一鍵複製]</button><button id="codeToggleBtn">[顯示色碼：關]</button><span id="msg"></span>
 </div>
-<div class="box"><h3>文字色</h3><div id="fg"></div></div>
-<div class="box"><h3>背景色</h3><div id="bg"></div></div>
-<div class="box"><h3>雙色字</h3>
+<div class="box" style="--theme:#ffb3b3"><h3>文字色</h3><div id="fg"></div></div>
+<div class="box" style="--theme:#d3b8ff"><h3>背景色</h3><div id="bg"></div></div>
+<div class="box" style="--theme:#ffd1a8"><h3>雙色字</h3>
 預覽：<span id="halfPreview" style="font-size:inherit;line-height:normal">▄▄▄▄</span><button id="halfInsertBtn">[選字變雙色字]</button><span style="color:#ff0000;font-weight:bold">←酷炫雙色字按這裡（記得先選好左右顏色）</span><br>
 <span id="halfALabel">上色：</span><span id="halfA"></span><br>
 <span id="halfBLabel">下色：</span><span id="halfB"></span>
 </div>
-<div class="box" id="helpBox"><h3 id="helpToggle" style="cursor:pointer;margin:0">說明 使用說明 <span id="helpArrow">▶</span></h3><div id="helpBody" style="display:none;white-space:pre-wrap;line-height:1.6">1. 按 [載入練習]，或自己貼文章進編輯區
+<div class="box" id="helpBox" style="--theme:#fff3a8"><h3 id="helpToggle" style="cursor:pointer;margin:0">說明 使用說明 <span id="helpArrow">▶</span></h3><div id="helpBody" style="display:none;white-space:pre-wrap;line-height:1.6">1. 按 [載入練習]，或自己貼文章進編輯區
 2. 反白選字，選1個字也可以
 3. 按文字色，馬上上色，選取會留著
 4. 再按背景色 / 閃爍 / 反相，自動合併同一組色碼
@@ -115,6 +115,7 @@ footer .to-top{display:inline-block;margin-top:10px;color:#00e5ff;text-decoratio
 // v80 教學改名自訂版面教學；時鐘與青色回最上面同行同高靠右
 // v81 版號移最上面右上角，標題列不再重複版號
 // v82 預設版面：左編輯+預覽，右功能+文字色+背景色+雙色字+說明，灰線置中左右各半，舊版面存檔失效
+// v83 各框淡色系：編輯淡粉紅/預覽淡青/功能薄荷綠/文字淡紅/背景淡紫/雙色淡橘/說明淡黃
 // 專案規範：確認才開工，單檔離線，檔名用 - 不用 _，註解獨立一行
 // 交接重點：v50 SEO補靜態寵物無限城四處(title/頂欄/petTitle/介紹句/meta)，petTitle寫死後JS拆字前要先清空不然變兩遍；v49 雙模式編輯，textarea 存色碼原文為唯一真相，rich 隱藏色碼選字，歷史自己存
 // 犯過的錯誤：v1 無；瀏覽器原生 undo 不可靠所以自存快照，contenteditable 會塞 div/br 序列化要處理換行
